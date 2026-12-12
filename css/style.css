@@ -5,22 +5,30 @@
    Carrot Orange #F1911F, Yellow Green #9BD22D
    ========================================================== */
 
+/* Self-hosted fonts (no third-party requests) */
+@font-face{font-family:"Inter";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/inter-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/inter-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/inter-latin-600-normal.woff2") format("woff2");}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"DM Serif Display";font-weight:400;font-style:italic;font-display:swap;src:url("fonts/dm-serif-display-latin-400-italic.woff2") format("woff2");}
+
 :root {
   --onyx: #0b0b0d;
   --ink: #16161a;
-  --pink: #f92672;
-  --cyan: #9cfcfc;
-  --orange: #f1911f;
-  --green: #9bd22d;
+  --pink: #e53f73;
+  --cyan: #b2fafb;
+  --orange: #e4963e;
+  --green: #a7d04e;
   --paper: #ffffff;
   --paper-2: #f4f4f6;
   --text-dark: #14141a;
   --text-mid: #4a4a55;
-  --text-light: #e9e9ee;
+  --text-light: #e6e6e6;
   --text-dim: #a6a6b3;
   --pink-on-light: #b3124f; /* pink that passes contrast on white */
-  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --serif-it: "DM Serif Display", "Times New Roman", serif;
   --max: 1180px;
   --pad: clamp(20px, 5vw, 56px);
 }
@@ -65,39 +73,60 @@ a:hover { color: #fff; }
 /* ---------- header ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(11, 11, 13, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid #23232b;
+  background: var(--onyx);
 }
 .site-header .wrap {
+  max-width: none; padding: 0 clamp(20px, 3.2vw, 40px);
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; min-height: 60px; flex-wrap: wrap;
+  gap: 12px 24px; min-height: 72px; flex-wrap: wrap;
 }
 .brand {
-  font-family: var(--mono); font-weight: 700; letter-spacing: .08em;
-  color: var(--orange); text-decoration: none; font-size: .9rem;
+  font-family: var(--sans); font-weight: 600; letter-spacing: 0;
+  color: var(--orange); text-decoration: none; font-size: 1.25rem; text-transform: uppercase;
 }
 .brand:hover { color: #fff; }
-.nav { display: flex; gap: clamp(12px, 3vw, 28px); font-family: var(--mono); font-size: .9rem; }
+.it { font-family: var(--serif-it); font-style: italic; font-weight: 400; font-size: 1.08em; text-transform: none; }
+.nav { display: flex; gap: clamp(12px, 1.7vw, 22px); font-family: var(--mono); font-size: clamp(.95rem, 1.5vw, 1.2rem); }
 .nav a { text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
 .nav a:nth-child(1) { color: var(--cyan); }
 .nav a:nth-child(2) { color: var(--pink); }
 .nav a:nth-child(3) { color: var(--green); }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: currentColor; }
 
-/* ---------- hero ---------- */
-.hero { padding: clamp(56px, 12vw, 140px) 0 clamp(48px, 8vw, 96px); }
+/* ---------- hero (full screen name, per the Framer design) ---------- */
+.hero {
+  position: relative; min-height: 100svh; margin-top: -72px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 clamp(12px, 3.2vw, 40px);
+}
 .meta-line {
-  font-family: var(--mono); font-size: .85rem; color: var(--text-dim);
-  display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 22px;
+  position: absolute; top: 78px; left: clamp(20px, 3.2vw, 40px);
+  font-family: var(--sans); text-transform: uppercase; font-size: 1rem; line-height: 1.2;
+  color: var(--text-light);
 }
+.meta-line #clock { display: block; color: #c7c7c7; font-variant-numeric: tabular-nums; }
 .hero h1 {
-  font-size: clamp(2.8rem, 11vw, 8.5rem);
-  line-height: .95; margin: 0 0 24px;
-  letter-spacing: -.02em; font-weight: 800; text-transform: uppercase;
+  margin: 0; width: 100%; text-align: center; white-space: nowrap;
+  font-family: var(--sans); font-weight: 500; text-transform: uppercase;
+  font-size: 13.4vw; position: relative; top: -2.2svh; line-height: 1; letter-spacing: -0.02em; color: var(--text-light);
 }
-.hero h1 .accent { color: var(--pink); }
-.hero p.lede { max-width: 38ch; font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--text-light); margin: 0 0 32px; }
+.hero h1 .it { font-size: 1.04em; letter-spacing: 0; }
+.scroll-pill {
+  position: absolute; left: 50%; bottom: clamp(24px, 12svh, 110px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 200px; padding: 12px 0 8px; border-radius: 28px;
+  background: linear-gradient(180deg, #17171c, #1d1d24);
+  border: 1px solid #2d3a3d; text-decoration: none;
+  font-family: var(--mono); font-size: 1.25rem; color: var(--cyan);
+  transition: border-color .15s, transform .15s;
+}
+.scroll-pill:hover { border-color: var(--cyan); color: #fff; transform: translateX(-50%) translateY(-2px); }
+.scroll-pill svg { width: 30px; height: 18px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) {
+  .hero h1 { font-size: 15vw; }
+  .scroll-pill { width: 170px; font-size: 1.05rem; }
+}
+.intro { max-width: 46ch; font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 0 0 8px; }
 
 .btn {
   display: inline-block; font-family: var(--mono); font-size: .9rem;
@@ -203,6 +232,8 @@ a:hover { color: #fff; }
 /* ---------- case study (light body, dark header/footer, per sitemap) ---------- */
 .light { background: var(--paper); color: var(--text-dark); }
 .light .site-header { background: var(--onyx); }
+.light .site-header a.brand { color: var(--orange); }
+.light .site-header a.brand:hover { color: #fff; }
 .light a { color: var(--pink-on-light); }
 .light a:hover { color: #000; }
 .cs-hero { background: var(--onyx); color: var(--text-light); padding: clamp(40px, 7vw, 80px) 0; }

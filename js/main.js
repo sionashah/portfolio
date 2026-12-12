@@ -1,15 +1,16 @@
 // Small, dependency-free helpers for the portfolio.
 
 (function () {
-  // 1) Live clock in San Francisco (matches the old Framer header)
+  // 1) Live San Francisco clock (24h with seconds, like the Framer header)
   var clock = document.getElementById("clock");
   if (clock) {
-    var fmt = new Intl.DateTimeFormat("en-US", {
-      hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles"
+    var fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit", minute: "2-digit", second: "2-digit",
+      hourCycle: "h23", timeZone: "America/Los_Angeles"
     });
-    var tick = function () { clock.textContent = fmt.format(new Date()) + " PT"; };
+    var tick = function () { clock.textContent = fmt.format(new Date()); };
     tick();
-    setInterval(tick, 30000);
+    setInterval(tick, 1000);
   }
 
   // 2) Playground filters
