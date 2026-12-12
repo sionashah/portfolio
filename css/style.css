@@ -275,3 +275,5 @@ body.show-todo .todo {
 .site-footer .small { text-align: center; font-family: var(--mono); font-size: .8rem; color: var(--text-dim); margin-top: 48px; }
 .site-footer a { color: var(--cyan); }
 .light .site-footer a { color: var(--cyan); }
+
+.cs-body .fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:12px;background:#fff}
