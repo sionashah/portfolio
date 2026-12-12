@@ -277,3 +277,6 @@ body.show-todo .todo {
 .light .site-footer a { color: var(--cyan); }
 
 .cs-body .fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(0,0,0,.08);margin-bottom:12px;background:#fff}
+
+.cs-body .pair.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:700px){.cs-body .pair.two{grid-template-columns:1fr}}
