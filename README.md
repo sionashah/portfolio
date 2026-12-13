@@ -51,7 +51,7 @@ Open any page with `?todo` at the end, for example `index.html?todo`. Yellow not
 The code-built flapboard is lost, so slots are reserved:
 
 - `about.html` has a "Try this out yourself!" slot (see the HTML comment for the iframe to paste in).
-- `playground.html` has a `[ FLAPBOARD #1: name TBD ]` tile. Duplicate that tile for each flapboard name.
+- `playground.html` no longer has a flapboard tile. Add one back when the code is recovered.
 - When you recover or rebuild the code, put it in `playground/flapboard/flapboard.html`.
 
 ## Images

@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playground | Siona Shah</title>
-  <meta name="description" content="Experiments, art and side projects by Siona Shah.">
+  <meta name="description" content="Graphic design, marketing and industrial design projects by Siona Shah.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,121 +23,174 @@
   </header>
 
   <main id="main">
-    <section class="section">
+    <section class="section pg">
       <div class="wrap">
         <h2>Playground</h2>
-        <p class="tag">&lt;experiments/&gt; &lt;art/&gt; &lt;design/&gt;</p>
+        <p class="tag">Hover or tap a project to see how it was made.</p>
 
-        <div class="filters" role="group" aria-label="Filter playground">
-          <button type="button" data-filter="all" aria-pressed="true">all</button>
-          <button type="button" data-filter="experiments" aria-pressed="false">experiments</button>
-          <button type="button" data-filter="art" aria-pressed="false">art</button>
-          <button type="button" data-filter="design" aria-pressed="false">design</button>
-        </div>
-
-        <!--
-          HOW TO ADD A REAL IMAGE: replace the <div class="ph">...</div> inside a tile with
-          <img src="assets/playground/your-file.jpg" alt="describe the piece" loading="lazy">
-        -->
-        <div class="masonry">
-
-          <!-- FLAPBOARD PLACEHOLDERS: code lost. Add more tiles like this for each flapboard name. -->
-          <figure class="tile" data-cat="experiments">
-            <div class="flap-slot" style="border-radius:0;border:0;border-bottom:2px dashed var(--orange)">
-              <h3>[ FLAPBOARD #1: name TBD ]</h3>
-              <div class="board" aria-hidden="true"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span></div>
+        <section class="pg-group" aria-labelledby="pg-h-gd">
+          <h3 id="pg-h-gd">Graphic design and marketing</h3>
+          <div class="pg-cards">
+            <button type="button" class="pg-card" data-panel="pg-walk" aria-controls="pg-walk" aria-expanded="true">
+              <img src="assets/playground/walk.jpg" alt="" style="object-fit:contain;background:#fdfff4">
+              <span class="pg-name">Hometown Heroes Walk</span>
+              <span class="pg-kind">Iteration · web</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-game" aria-controls="pg-game" aria-expanded="false">
+              <img src="assets/playground/game.jpg" alt="" style="object-fit:cover;background:#ffffff">
+              <span class="pg-name">Funky Town</span>
+              <span class="pg-kind">Identity · iteration</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-pin" aria-controls="pg-pin" aria-expanded="false">
+              <img src="assets/playground/pin.jpg" alt="" style="object-fit:contain;background:#bcbcbc">
+              <span class="pg-name">CA FBLA Pin</span>
+              <span class="pg-kind">Iteration · symbol</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-locks" aria-controls="pg-locks" aria-expanded="false">
+              <img src="assets/playground/locks.jpg" alt="" style="object-fit:cover;background:#ffffff">
+              <span class="pg-name">Locks of Life</span>
+              <span class="pg-kind">Campaign</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-era" aria-controls="pg-era" aria-expanded="false">
+              <img src="assets/playground/erasq.jpg" alt="" style="object-fit:cover;background:#0f1b2d">
+              <span class="pg-name">End of an Era</span>
+              <span class="pg-kind">Brand system · social</span>
+            </button>
+          </div>
+          <div class="pg-panel" id="pg-walk">
+            <div class="pg-text">
+              <h4>Hometown Heroes Walk</h4>
+              <p><strong>Problem.</strong> The first version was one color, led with “Heroes” and had no way to register or get in touch.</p>
+              <p><strong>Changes.</strong> Put the food allergy walk first, added About, contact and registration, and built a contrast-checked teal, blue and purple palette.</p>
+              <p><strong>Result.</strong> A single-page event site for FARE with a sticky menu.</p>
             </div>
-            <figcaption><strong>Split-flap board (placeholder)</strong><span>code experiment</span><p>Original code is lost. Slot reserved.</p>
-              <div class="todo">TODO: send me the name(s) of each flapboard and I will add a tile per name.</div></figcaption>
-          </figure>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/hh_old.jpg"><img src="assets/playground/hh_old.jpg" alt="Hometown Heroes Walk: Before" width="800" height="470" loading="lazy"></a><figcaption>1. Before</figcaption></figure>
+              <figure><a href="assets/playground/hh_col.jpg"><img src="assets/playground/hh_col.jpg" alt="Hometown Heroes Walk: Contrast checks" width="800" height="765" loading="lazy"></a><figcaption>2. Contrast checks</figcaption></figure>
+              <figure><a href="assets/playground/walk.jpg"><img src="assets/playground/walk.jpg" alt="Hometown Heroes Walk: After" width="900" height="418" loading="lazy"></a><figcaption>3. After</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-game">
+            <div class="pg-text">
+              <h4>Funky Town</h4>
+              <p><strong>Brief.</strong> A board game that teaches the 1970s through a fictional family.</p>
+              <p><strong>Identity.</strong> One retro look across the board, cards, rule book and packaging.</p>
+              <p><strong>Result.</strong> A playable roll-and-move game with hand-made pieces.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/gm_a.jpg"><img src="assets/playground/gm_a.jpg" alt="Funky Town: Simple board" width="800" height="800" loading="lazy"></a><figcaption>1. Simple board</figcaption></figure>
+              <figure><a href="assets/playground/gm_b.jpg"><img src="assets/playground/gm_b.jpg" alt="Funky Town: Busier board" width="800" height="800" loading="lazy"></a><figcaption>2. Busier board</figcaption></figure>
+              <figure><a href="assets/playground/gm_c.jpg"><img src="assets/playground/gm_c.jpg" alt="Funky Town: Final board" width="800" height="800" loading="lazy"></a><figcaption>3. Final board</figcaption></figure>
+              <figure><a href="assets/playground/game.jpg"><img src="assets/playground/game.jpg" alt="Funky Town: Built game" width="634" height="586" loading="lazy"></a><figcaption>4. Built game</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-pin">
+            <div class="pg-text">
+              <h4>CA FBLA Pin</h4>
+              <p><strong>Brief.</strong> A contest pin with the California grizzly, two colors at most, made for soft enamel.</p>
+              <p><strong>Idea.</strong> A film reel carrying a symbol for each of the six sections.</p>
+              <p><strong>Result.</strong> Final art in Photoshop, converted to SVG, with a pin mockup.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/pin_sk.jpg"><img src="assets/playground/pin_sk.jpg" alt="CA FBLA Pin: Sketches" width="800" height="551" loading="lazy"></a><figcaption>1. Sketches</figcaption></figure>
+              <figure><a href="assets/playground/pin_mock.jpg"><img src="assets/playground/pin_mock.jpg" alt="CA FBLA Pin: Final design" width="800" height="407" loading="lazy"></a><figcaption>2. Final design</figcaption></figure>
+              <figure><a href="assets/playground/pin.jpg"><img src="assets/playground/pin.jpg" alt="CA FBLA Pin: Pin mockup" width="847" height="441" loading="lazy"></a><figcaption>3. Pin mockup</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-locks">
+            <div class="pg-text">
+              <h4>Locks of Life</h4>
+              <p><strong>Idea.</strong> My own hair donations, turned into a campaign for Locks of Love.</p>
+              <p><strong>Process.</strong> A colored pencil drawing became the base for digital poster variations.</p>
+              <p><strong>Result.</strong> Posters planned for social, print and transit.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/hair.jpg"><img src="assets/playground/hair.jpg" alt="Locks of Life: Drawing" width="472" height="570" loading="lazy"></a><figcaption>1. Drawing</figcaption></figure>
+              <figure><a href="assets/playground/locks.jpg"><img src="assets/playground/locks.jpg" alt="Locks of Life: Posters" width="541" height="487" loading="lazy"></a><figcaption>2. Posters</figcaption></figure>
+              <figure><a href="assets/playground/lk_bill.jpg"><img src="assets/playground/lk_bill.jpg" alt="Locks of Life: Transit mockup" width="447" height="674" loading="lazy"></a><figcaption>3. Transit mockup</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-era">
+            <div class="pg-text">
+              <h4>End of an Era</h4>
+              <p><strong>Work.</strong> Social marketing on estate planning topics.</p>
+              <p><strong>System.</strong> A consistent logo across posts, with a color world for each theme.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/era1.jpg"><img src="assets/playground/era1.jpg" alt="End of an Era: Password managers" width="387" height="516" loading="lazy"></a><figcaption>1. Password managers</figcaption></figure>
+              <figure><a href="assets/playground/era2.jpg"><img src="assets/playground/era2.jpg" alt="End of an Era: Día de los Muertos" width="335" height="596" loading="lazy"></a><figcaption>2. Día de los Muertos</figcaption></figure>
+              <figure><a href="assets/playground/era3.jpg"><img src="assets/playground/era3.jpg" alt="End of an Era: Retirement" width="335" height="596" loading="lazy"></a><figcaption>3. Retirement</figcaption></figure>
+              <figure><a href="assets/playground/era4.jpg"><img src="assets/playground/era4.jpg" alt="End of an Era: Pets" width="596" height="335" loading="lazy"></a><figcaption>4. Pets</figcaption></figure>
+            </div>
+          </div>
+        </section>
 
-          <figure class="tile tall" data-cat="experiments">
-            <div class="ph" role="img" aria-label="Placeholder for ASCII portrait">ASCII PORTRAIT<br>(add image or code)</div>
-            <figcaption><strong>ASCII portrait</strong><span>code experiment</span><p>A portrait rendered as text characters.</p></figcaption>
-          </figure>
-
-          <figure class="tile tall" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for Quiet Resolve digital portrait">IMAGE: Quiet Resolve</div>
-            <figcaption><strong>Quiet Resolve</strong><span>digital painting · Procreate, Photoshop</span><p>An oil-paint-style portrait with custom brushes, shown in a maximalist and a minimalist room.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for Strings of Memory drawing">IMAGE: Strings of Memory</div>
-            <figcaption><strong>Strings of Memory</strong><span>white chalk on black paper</span><p>Figure drawing of marionette-style wooden figures, built up from gesture and torso studies.</p></figcaption>
-          </figure>
-
-          <figure class="tile wide" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for Fjords in Flam painting">IMAGE: Fjords in Flam</div>
-            <figcaption><strong>Fjords in Flam</strong><span>oil pastel</span><p>An impressionist take on a Norwegian fjord, with red mountains for emotional intensity.</p></figcaption>
-          </figure>
-
-          <figure class="tile tall" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for self portrait">IMAGE: All of the Stars are Fading</div>
-            <figcaption><strong>All of the Stars are Fading</strong><span>graphite + colored pencil</span><p>A self-portrait with a star-and-moon background, a nod to what my name means.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for Say Watt artwork">IMAGE: Say Watt!?</div>
-            <figcaption><strong>Say Watt!?</strong><span>masking tape, paper</span><p>Layers of tape that only reveal the image when light shines from behind.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art design">
-            <div class="ph" role="img" aria-label="Placeholder for Locks of Life campaign">IMAGE: Locks of Life</div>
-            <figcaption><strong>Locks of Life</strong><span>colored pencil + Photoshop</span><p>A hair-donation campaign for Locks of Love, with poster and transit billboard mockups.</p></figcaption>
-          </figure>
-
-          <figure class="tile tall" data-cat="design art">
-            <div class="ph" role="img" aria-label="Placeholder for Beyond the Bun">IMAGE: Beyond the Bun</div>
-            <figcaption><strong>Beyond the Bun</strong><span>Photoshop</span><p>A deconstructed American burger and a Japanese teriyaki variation.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art design">
-            <div class="ph" role="img" aria-label="Placeholder for The New England Press newspaper">IMAGE: The New England Press</div>
-            <figcaption><strong>The New England Press</strong><span>foam board, coffee, markers</span><p>A 20" x 30" handmade newspaper inspired by Little Women.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="design">
-            <div class="ph" role="img" aria-label="Placeholder for FBLA pin design">IMAGE: Together We Achieve pin</div>
-            <figcaption><strong>Together We Achieve</strong><span>pin design · Photoshop</span><p>A California FBLA pin contest entry using a film reel to represent six regions.</p></figcaption>
-          </figure>
-
-          <figure class="tile wide" data-cat="design">
-            <div class="ph" role="img" aria-label="Placeholder for board game">IMAGE: Groovin' Through Funky Town</div>
-            <figcaption><strong>Groovin' Through Funky Town</strong><span>board game design</span><p>A 70s-themed educational board game with a board, cards, rulebook and clay pieces.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for Mass Matters sculpture">IMAGE: Mass Matters</div>
-            <figcaption><strong>Mass Matters: A Crash Course</strong><span>mixed media sculpture</span><p>A heavy ceramic toy car crashing into light wooden blocks, a play on mass and weight.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="design">
-            <div class="ph" role="img" aria-label="Placeholder for Low-heel shoe">IMAGE: Low-heel</div>
-            <figcaption><strong>Low-heel</strong><span>product design · clay, polystyrene</span><p>A formal shoe that uses an optical illusion to look like it has a heel while staying flat.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for book folding">IMAGE: Book folding</div>
-            <figcaption><strong>Book folding: "moon"</strong><span>paper craft</span><p>A folded-book sculpture made for a friend's original character.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="art">
-            <div class="ph" role="img" aria-label="Placeholder for charcoal pumpkins">IMAGE: Charcoal pumpkins</div>
-            <figcaption><strong>Pumpkin still life</strong><span>vine and compressed charcoal</span><p>A 30-minute still life, almost freehand.</p></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="design experiments">
-            <div class="ph" role="img" aria-label="Placeholder for gambling PSA storyboard">IMAGE: PSA storyboard</div>
-            <figcaption><strong>Gambling addiction PSA</strong><span>storyboard to animation</span><p>A short animation planned in storyboards and revised after peer feedback to feel more personal.</p>
-              <div class="todo">TODO: add the animation link or a still, and a stat or two as your notes suggest.</div></figcaption>
-          </figure>
-
-          <figure class="tile" data-cat="design">
-            <div class="ph" role="img" aria-label="Placeholder for FBLA graphics">IMAGE: FBLA graphics</div>
-            <figcaption><strong>FBLA leadership graphics</strong><span>social posts, merch, campaign board</span><p>Event posts, a hoodie design and a campaign board for Bay Section FBLA.</p></figcaption>
-          </figure>
-
-        </div>
+        <section class="pg-group" aria-labelledby="pg-h-ind">
+          <h3 id="pg-h-ind">Industrial design</h3>
+          <div class="pg-cards">
+            <button type="button" class="pg-card" data-panel="pg-chair" aria-controls="pg-chair" aria-expanded="true">
+              <img src="assets/playground/stump.jpg" alt="" style="object-fit:contain;background:#ffffff">
+              <span class="pg-name">Tree Stump Chair</span>
+              <span class="pg-kind">Furniture · sustainability</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-ice" aria-controls="pg-ice" aria-expanded="false">
+              <img src="assets/playground/ice.jpg" alt="" style="object-fit:contain;background:#ffffff">
+              <span class="pg-name">Ice Bowl</span>
+              <span class="pg-kind">Kitchenware · team project</span>
+            </button>
+            <button type="button" class="pg-card" data-panel="pg-heel" aria-controls="pg-heel" aria-expanded="false">
+              <img src="assets/playground/heel.jpg" alt="" style="object-fit:contain;background:#000000">
+              <span class="pg-name">Low-heel</span>
+              <span class="pg-kind">Footwear · user need</span>
+            </button>
+          </div>
+          <div class="pg-panel" id="pg-chair">
+            <div class="pg-text">
+              <h4>Tree Stump Chair</h4>
+              <p><strong>Problem.</strong> A portable seat that blends into nature, inspired by stumps on family hikes during COVID.</p>
+              <p><strong>Iteration.</strong> Tried a larger seat, a backrest and a bare exterior, then simplified. Modeled in TinkerCAD and tested at small scale.</p>
+              <p><strong>Result.</strong> Recycled cardboard and crocheted rubber. Under 1 lb, packs flat, holds at least 115 lbs.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/ch_map.jpg"><img src="assets/playground/ch_map.jpg" alt="Tree Stump Chair: Mind map" width="687" height="530" loading="lazy"></a><figcaption>1. Mind map</figcaption></figure>
+              <figure><a href="assets/playground/ch_sk.jpg"><img src="assets/playground/ch_sk.jpg" alt="Tree Stump Chair: Sketches" width="658" height="573" loading="lazy"></a><figcaption>2. Sketches</figcaption></figure>
+              <figure><a href="assets/playground/ch_slot.jpg"><img src="assets/playground/ch_slot.jpg" alt="Tree Stump Chair: Slotting" width="677" height="492" loading="lazy"></a><figcaption>3. Slotting</figcaption></figure>
+              <figure><a href="assets/playground/ch_cut.jpg"><img src="assets/playground/ch_cut.jpg" alt="Tree Stump Chair: Cross section" width="453" height="491" loading="lazy"></a><figcaption>4. Cross section</figcaption></figure>
+              <figure><a href="assets/playground/ch_asm.jpg"><img src="assets/playground/ch_asm.jpg" alt="Tree Stump Chair: Assembly guide" width="800" height="384" loading="lazy"></a><figcaption>5. Assembly guide</figcaption></figure>
+              <figure><a href="assets/playground/stump.jpg"><img src="assets/playground/stump.jpg" alt="Tree Stump Chair: Final chair" width="546" height="673" loading="lazy"></a><figcaption>6. Final chair</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-ice">
+            <div class="pg-text">
+              <h4>Ice Bowl</h4>
+              <p><strong>Problem.</strong> Tableware costs water to wash and can leave waste behind.</p>
+              <p><strong>Process.</strong> Molds in clay and plaster, a splash-shaped holder, a Blender commercial and a business model.</p>
+              <p><strong>Result.</strong> We estimated about 4× less water than rinsing or a dishwasher. In practice the ice did not work well yet.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/ib_map.jpg"><img src="assets/playground/ib_map.jpg" alt="Ice Bowl: Mind map" width="800" height="564" loading="lazy"></a><figcaption>1. Mind map</figcaption></figure>
+              <figure><a href="assets/playground/ib_sk.jpg"><img src="assets/playground/ib_sk.jpg" alt="Ice Bowl: Sketches" width="800" height="420" loading="lazy"></a><figcaption>2. Sketches</figcaption></figure>
+              <figure><a href="assets/playground/ib_mold.jpg"><img src="assets/playground/ib_mold.jpg" alt="Ice Bowl: Mold CAD" width="557" height="431" loading="lazy"></a><figcaption>3. Mold CAD</figcaption></figure>
+              <figure><a href="assets/playground/ib_clay.jpg"><img src="assets/playground/ib_clay.jpg" alt="Ice Bowl: Holder prototype" width="450" height="800" loading="lazy"></a><figcaption>4. Holder prototype</figcaption></figure>
+              <figure><a href="assets/playground/ice.jpg"><img src="assets/playground/ice.jpg" alt="Ice Bowl: Cup and bowl CAD" width="900" height="629" loading="lazy"></a><figcaption>5. Cup and bowl CAD</figcaption></figure>
+              <figure><a href="assets/playground/ib_disp.jpg"><img src="assets/playground/ib_disp.jpg" alt="Ice Bowl: Final display" width="788" height="143" loading="lazy"></a><figcaption>6. Final display</figcaption></figure>
+            </div>
+          </div>
+          <div class="pg-panel" id="pg-heel">
+            <div class="pg-text">
+              <h4>Low-heel</h4>
+              <p><strong>Problem.</strong> I wanted formal shoes in size 11.5 that did not make me look taller.</p>
+              <p><strong>Approach.</strong> An optical illusion of a heel, using dark contrasting color and a rounded toe.</p>
+              <p><strong>Result.</strong> A concept model where the foot stays flat like in a high-top.</p>
+            </div>
+            <div class="pg-steps">
+              <figure><a href="assets/playground/lh_sk.jpg"><img src="assets/playground/lh_sk.jpg" alt="Low-heel: Ideation" width="800" height="601" loading="lazy"></a><figcaption>1. Ideation</figcaption></figure>
+              <figure><a href="assets/playground/lh_dia.jpg"><img src="assets/playground/lh_dia.jpg" alt="Low-heel: Mechanics" width="800" height="601" loading="lazy"></a><figcaption>2. Mechanics</figcaption></figure>
+              <figure><a href="assets/playground/lh_clay.jpg"><img src="assets/playground/lh_clay.jpg" alt="Low-heel: Clay model" width="749" height="455" loading="lazy"></a><figcaption>3. Clay model</figcaption></figure>
+              <figure><a href="assets/playground/heel.jpg"><img src="assets/playground/heel.jpg" alt="Low-heel: Final models" width="618" height="455" loading="lazy"></a><figcaption>4. Final models</figcaption></figure>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
