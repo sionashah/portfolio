@@ -155,7 +155,7 @@ a:hover { color: #fff; }
 }
 .card:hover { transform: translateY(-4px); border-color: var(--pink); }
 .card a.card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%; }
-.card .thumb { aspect-ratio: 16 / 10; }
+.card .thumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; padding: 0; }
 .card .body { padding: 20px 22px 24px; }
 .card h3 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.2; color: #fff; }
 .card p { margin: 0 0 12px; color: var(--text-dim); font-size: .98rem; }
@@ -280,3 +280,5 @@ body.show-todo .todo {
 
 .cs-body .pair.two{grid-template-columns:repeat(2,1fr)}
 @media(max-width:700px){.cs-body .pair.two{grid-template-columns:1fr}}
+
+.cs-cover { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 32px; }
