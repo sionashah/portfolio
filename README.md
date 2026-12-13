@@ -46,13 +46,9 @@ Open any page with `?todo` at the end, for example `index.html?todo`. Yellow not
 - [ ] Ice Bowl: choose one water-efficiency claim and say how you calculated it.
 - [ ] Locat'em: add the infomercial link.
 
-## Flapboard placeholders
+## Flapboard
 
-The code-built flapboard is lost, so slots are reserved:
-
-- `about.html` has a "Try this out yourself!" slot (see the HTML comment for the iframe to paste in).
-- `playground.html` no longer has a flapboard tile. Add one back when the code is recovered.
-- When you recover or rebuild the code, put it in `playground/flapboard/flapboard.html`.
+Flap Pix lives in `playground/flapboard/flapboard.html` and is embedded on `about.html` under "Try this out yourself!". Person cutout and face-aware modes load MediaPipe models from jsDelivr when chosen.
 
 ## Images
 
