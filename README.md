@@ -35,7 +35,7 @@ Open any page with `?todo` at the end, for example `index.html?todo`. Yellow not
 
 ## Fill-in checklist
 
-- [ ] Replace `REPLACE_ME@example.com` with your email in every footer (search all files).
+- [x] Email added to every footer.
 - [ ] Add a LinkedIn link and a resume PDF link.
 - [ ] Swap each gray placeholder for a real image: replace the `<div class="ph">...</div>` with
   `<img src="assets/..." alt="describe the image" loading="lazy">` (use `../assets/...` inside `case-studies/`).
