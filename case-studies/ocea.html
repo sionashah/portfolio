@@ -38,7 +38,6 @@
         <div class="todo"><dt>Role</dt><dd>[add role]</dd></div>
       </dl>
       <div class="todo">TODO: add your role, team (if any) and how long the challenge took.</div>
-      <p style="margin-top:24px"><a class="btn" style="color:var(--pink-on-light);border-color:var(--pink-on-light)" href="https://cinch-tidal-07137478.figma.site">&lt;view live prototype/&gt;</a></p>
 
       <section>
         <h2><span class="n">01</span>The brief</h2>
@@ -46,7 +45,12 @@
       </section>
 
       <section>
-        <h2><span class="n">02</span>What users told us</h2>
+        <h2><span class="n">02</span>The challenge</h2>
+        <p>A trip like this has several moving parts: somewhere to sleep, things to do and a way to get there. It is also unfamiliar, so the site has to create excitement and answer practical worries at the same time. I framed the design around one question: <strong>how might we make an underwater trip feel thrilling to imagine and safe to book?</strong></p>
+      </section>
+
+      <section>
+        <h2><span class="n">03</span>What users told us</h2>
         <div class="quote-grid">
           <blockquote>"I want to feel like I'm exploring somewhere nobody has seen before."<small>discovery</small></blockquote>
           <blockquote>"I'd probably start by looking at pictures."<small>visuals</small></blockquote>
@@ -54,33 +58,67 @@
           <blockquote>"I'd trust other travelers more than the company."<small>trust</small></blockquote>
         </div>
         <div class="todo">TODO: add how many people you interviewed or surveyed.</div>
+        <p>The quotes point to four needs:</p>
+        <ul>
+          <li><strong>Discovery.</strong> The trip should feel like exploration, not another hotel search.</li>
+          <li><strong>Visuals.</strong> People want to see a place before they read about it.</li>
+          <li><strong>Logistics.</strong> Practical questions are the biggest concern.</li>
+          <li><strong>Trust.</strong> Other travelers carry more weight than the company.</li>
+        </ul>
       </section>
 
       <section>
-        <h2><span class="n">03</span>From research to design</h2>
+        <h2><span class="n">04</span>User journey</h2>
+        <p>I mapped booking in five stages, each with a different job for the site:</p>
         <ul>
-          <li><strong>"I'd start by looking at pictures"</strong> → image-forward destinations</li>
-          <li><strong>"I'd be overwhelmed by hundreds of options"</strong> → a curated hierarchy</li>
-          <li><strong>"Concerned about logistics"</strong> → clear trip information</li>
-          <li><strong>"I trust other travelers"</strong> → reviews and social proof</li>
+          <li><strong>Curiosity:</strong> create excitement.</li>
+          <li><strong>Explore:</strong> browse options.</li>
+          <li><strong>Evaluate:</strong> ask questions.</li>
+          <li><strong>Build confidence:</strong> check reviews and logistics.</li>
+          <li><strong>Book:</strong> make decisions.</li>
         </ul>
-        <p>I mapped the booking journey in five stages: create excitement (curiosity), browse options (explore), reviews and logistics (evaluate), asking questions (build confidence), and make decisions (book).</p>
         <figure class="fig"><img width="1600" height="900" src="../assets/ocea/user-journey.jpg" alt="OCEA user journey: explore, evaluate, build confidence, book" loading="lazy"><figcaption>User journey</figcaption></figure>
       </section>
 
       <section>
-        <h2><span class="n">04</span>Design decisions</h2>
-        <p><strong>Browse by depth.</strong> Instead of a flat list, listings are organized by ocean depth zone, from the sunlit surface down to the abyss. It turns a long list into a journey that matches the "exploring somewhere new" feeling.</p>
-        <p><strong>A search that stays simple.</strong> One glass-style bar with location, activity, dates and guests, right under the headline "Book your descent into the deep."</p>
-        <p><strong>Packages.</strong> Bundles show the savings up front to help people decide.</p>
-        <figure class="fig"><img width="1600" height="900" src="../assets/ocea/homepage.jpg" alt="OCEA desktop homepage with hero and booking search" loading="lazy"><figcaption>Homepage: hero and booking search</figcaption></figure>
-        <div class="callout"><strong>Open item:</strong> my research said reviews and social proof matter most, and the reviews section on the current prototype is still a heading without review content. Filling it with realistic reviews is the next step I'd take.</div>
-        <div class="todo">TODO: if you have added reviews since, delete the callout above and update this section.</div>
+        <h2><span class="n">05</span>From research to design</h2>
+        <ul>
+          <li><strong>"I'd start by looking at pictures"</strong> → image-forward destinations</li>
+          <li><strong>"I'd be overwhelmed by hundreds of options"</strong> → a curated hierarchy</li>
+          <li><strong>"Concerned about logistics"</strong> → clear trip information</li>
+          <li><strong>"I trust other travelers"</strong> → a place for reviews and social proof</li>
+        </ul>
       </section>
 
       <section>
-        <h2><span class="n">05</span>Visual system</h2>
-        <p>A deep-sea palette with one warm accent for actions, and a clean sans-serif for titles, headers, UI text and body copy.</p>
+        <h2><span class="n">06</span>Structure: browse by depth</h2>
+        <p>Instead of a flat list, the page is organized by ocean depth zone. Scrolling works like a descent, and each zone holds one kind of offer, so people compare a few similar things at a time.</p>
+        <ul>
+          <li><strong>Sunlight zone (0–200 m):</strong> accommodations, such as resorts, suites and villas.</li>
+          <li><strong>Twilight zone (200–1,000 m):</strong> submarine transportation between destinations.</li>
+          <li><strong>Midnight zone (1,000–4,000 m):</strong> experiences, such as a tasting menu or a kelp forest walk.</li>
+          <li><strong>The Abyss (4,000 m+):</strong> packages that bundle a trip.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="n">07</span>Design decisions</h2>
+        <p><strong>A search that stays simple.</strong> One glass-style bar asks for location, activity, dates and guests, right under the headline "Book your descent into the deep." It gives people who already know what they want a shortcut past browsing.</p>
+        <figure class="fig"><img width="1065" height="706" src="../assets/ocea/home-screen.jpg" alt="OCEA desktop homepage with hero and booking search" loading="lazy"><figcaption>Homepage: hero and booking search</figcaption></figure>
+        <p><strong>Stays at a glance.</strong> Large photo cards lead with the place, its price and a booking button.</p>
+        <figure class="fig"><img width="1097" height="283" src="../assets/ocea/stay-cards.jpg" alt="Cards for Reefglass Villas and The Poseidon Residency with nightly prices" loading="lazy"><figcaption>Sunlight zone: stays</figcaption></figure>
+        <p><strong>Logistics up front.</strong> Each route shows travel time, vessel type and price per person, so "how do I get there?" is answered while browsing.</p>
+        <figure class="fig"><img width="1097" height="665" src="../assets/ocea/transport.jpg" alt="Three submarine routes with travel time, vessel and price per person" loading="lazy"><figcaption>Twilight zone: moving between cities</figcaption></figure>
+        <p><strong>Experiences deeper down.</strong> Each zone opens with its depth and a plain heading, plus a link to see everything in that category.</p>
+        <figure class="fig"><img width="1097" height="216" src="../assets/ocea/experiences.jpg" alt="Midnight zone heading, Activities where the sun gives out, above experience photos" loading="lazy"><figcaption>Midnight zone: experiences</figcaption></figure>
+        <p><strong>A listing page for comparing.</strong> The accommodations page switches to a light layout that is easy to scan, with filters for price, dates, favorites and review score.</p>
+        <figure class="fig"><img width="1097" height="1234" src="../assets/ocea/stays-listing.jpg" alt="Accommodations page with search, filters and a grid of underwater stays" loading="lazy"><figcaption>Accommodations: search, filters and results</figcaption></figure>
+        <p><strong>Packages.</strong> Bundles show the savings up front to help people decide.</p>
+      </section>
+
+      <section>
+        <h2><span class="n">08</span>Visual system</h2>
+        <p>A deep-sea palette with one warm accent for actions, and a clean sans-serif for titles, headers, UI text and body copy. The blues set the underwater mood, and coral stands out against them.</p>
         <ul class="chips" style="gap:12px;margin:12px 0;list-style:none;padding:0;display:flex;flex-wrap:wrap">
           <li style="background:#FF8559;color:#000;padding:10px 16px;border-radius:6px;font-family:var(--mono)">#FF8559 Coral Glow</li>
           <li style="background:#00D7E7;color:#000;padding:10px 16px;border-radius:6px;font-family:var(--mono)">#00D7E7 Strong Cyan</li>
@@ -96,7 +134,7 @@
           <ul>
             <li>Tying each user quote to a design decision kept the choices grounded in what people said.</li>
             <li>Organizing by ocean depth showed me that structure can be part of the story, not just a way to sort.</li>
-            <li>Trust needs real content. A reviews heading with nothing under it does not do the job yet.</li>
+            <li>Excitement gets people browsing, but logistics and trust need just as much design attention.</li>
           </ul>
         </div>
       </section>
