@@ -183,16 +183,35 @@ a:hover { color: #fff; }
 .thumb.t4 { background: linear-gradient(135deg, #3b2a63, #f92672); }
 .thumb { display: flex; align-items: flex-end; padding: 14px; font-family: var(--mono); font-size: .75rem; color: rgba(255,255,255,.85); }
 
-/* ---------- about ---------- */
-.about-grid { display: grid; gap: 40px; grid-template-columns: 1.3fr 1fr; align-items: start; }
-@media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } .about-photo { order: -1; } }
-.code-block {
-  font-family: var(--mono); background: var(--ink); border: 1px solid #2a2a33;
-  border-radius: 8px; padding: 18px 22px; color: var(--green); line-height: 1.7;
+/* ---------- about (matches the Framer layout) ---------- */
+.ab-hero, .ab-code { max-width: 1600px; margin: 0 auto; }
+.ab-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 39%; gap: 12px; align-items: start;
+  padding: clamp(32px, 6.4vw, 96px) 6px 0 5.15vw;
 }
-.code-block .k { color: var(--pink); }
-.code-block .s { color: var(--orange); }
-.portrait-slot { aspect-ratio: 4 / 5; border-radius: 10px; }
+.ab-intro h1 { margin: 6px 0 clamp(28px, 5vw, 60px); font-size: clamp(2rem, 3.35vw, 3.1rem); font-weight: 700; line-height: 1.15; }
+.ab-intro p { margin: 0; font-size: clamp(1.4rem, 3.33vw, 3rem); line-height: 1.18; }
+.ab-intro strong { font-weight: 700; }
+.ab-hero .o, .ab-code .o { color: var(--orange); }
+.ab-hero .c { color: var(--cyan); }
+.ab-hero .p, .ab-code .p { color: var(--pink); }
+.ab-hero .g, .ab-code .g { color: var(--green); }
+.ab-art { margin: 0; }
+.ab-art img { width: 100%; height: auto; }
+.ab-art figcaption { margin-top: 14px; text-align: right; font-size: .76rem; line-height: 1.2; }
+.ab-code {
+  padding: 0 5.15vw 16px; font-family: var(--mono);
+  font-size: clamp(.82rem, 1.5vw, 1.15rem); line-height: 1.18;
+}
+.ab-code .l1 { padding-left: 2ch; }
+.ab-code .l2 { padding-left: 5ch; text-indent: -1ch; }
+.ab-code .kw { color: var(--orange); }
+.ab-code .key { color: var(--cyan); }
+@media (max-width: 800px) {
+  .ab-hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px 28px; }
+  .ab-intro h1 { margin-bottom: 20px; }
+  .ab-code { padding: 0 20px 16px; }
+}
 
 /* ---------- playground ---------- */
 .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
