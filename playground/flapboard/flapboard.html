@@ -39,7 +39,7 @@ const $=id=>document.getElementById(id);
 const canvas=$('board'),ctx=canvas.getContext('2d',{alpha:false}),statusEl=$('status'),replayBtn=$('replay'),progressFill={style:{}};
 const video=$('cam'),mainRow=$('mainRow'),camRow=$('camRow'),camBtn=$('camBtn'),snapBtn=$('snap');
 const ramp='@#WMB8&%$Q0OaZ2XCVYUPKJHGFDSRTEAqwpdbkhmnuvzxycftjilrI1?+=~:;,. ',noiseChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=?<>/\\[]{}!?:;';
-const COLS=60,DURATION=5000;
+const COLS=50,DURATION=5000;
 let cells=[],cols=COLS,rows=COLS,cellW=0,cellH=0,raf=0,animationStart=0,animationDuration=DURATION,running=false,stream=null,prevStatus='';
 const FONT=px=>`700 ${px}px "Courier New",monospace`;
 // Measure how much of a tile each glyph actually fills, then keep evenly spaced steps.
