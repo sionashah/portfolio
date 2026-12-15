@@ -8,31 +8,39 @@
 <style>
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("../../css/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:#0b0b0d;color:#e6e6e6;font:12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 main{max-width:420px;padding:4px}
-.row{display:flex;gap:10px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .btn{padding:5px 10px;border:1px solid #e53f73;border-radius:6px;background:none;color:#e53f73;font:inherit;cursor:pointer}
 .btn:hover,.btn:focus-within{background:#e53f73;color:#0b0b0d}
 .btn:disabled{opacity:.4;cursor:default;background:none;color:#e53f73}
 input{position:absolute;opacity:0;width:1px;height:1px}
 canvas{display:block;margin:auto;max-width:100%;max-height:260px;border-radius:6px}
+/* live camera preview: same 3:4 crop that capture uses, mirrored like a selfie */
+video{display:block;margin:auto;height:260px;max-width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#16161a;transform:scaleX(-1)}
 p{margin:8px 0 0;min-height:1.4em;color:#a6a6b3;font-size:12px}
 </style>
 </head>
 <body>
 <main>
-<div class="row"><label class="btn">upload photo<input id="file" type="file" accept="image/*"></label><button class="btn" id="replay" type="button" disabled>replay</button></div>
-<canvas id="board" role="img" aria-label="Split-flap photo display. Upload a photo to begin."></canvas>
+<div class="row" id="mainRow"><label class="btn">upload photo<input id="file" type="file" accept="image/*"></label><button class="btn" id="camBtn" type="button">take photo</button><button class="btn" id="replay" type="button" disabled>replay</button></div>
+<div class="row" id="camRow" hidden><button class="btn" id="snap" type="button" disabled>capture</button><button class="btn" id="camCancel" type="button">cancel</button></div>
+<video id="cam" playsinline muted hidden aria-label="Live camera preview"></video>
+<canvas id="board" role="img" aria-label="Split-flap photo display. Upload or take a photo to begin."></canvas>
 <p id="status" aria-live="polite"></p>
+<!-- fallback for browsers without getUserMedia: opens the phone's camera app directly -->
+<input id="shot" type="file" accept="image/*" capture="user" tabindex="-1" aria-hidden="true">
 </main>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const canvas=$('board'),ctx=canvas.getContext('2d',{alpha:false}),statusEl=$('status'),replayBtn=$('replay'),progressFill={style:{}};
+const video=$('cam'),mainRow=$('mainRow'),camRow=$('camRow'),camBtn=$('camBtn'),snapBtn=$('snap');
 const ramp='@#WMB8&%$Q0OaZ2XCVYUPKJHGFDSRTEAqwpdbkhmnuvzxycftjilrI1?+=~:;,. ',noiseChars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=?<>/\\[]{}!?:;';
 const COLS=80,DURATION=5000;
-let cells=[],cols=COLS,rows=COLS,cellW=0,cellH=0,raf=0,animationStart=0,animationDuration=DURATION,running=false;
+let cells=[],cols=COLS,rows=COLS,cellW=0,cellH=0,raf=0,animationStart=0,animationDuration=DURATION,running=false,stream=null,prevStatus='';
 const FONT=px=>`700 ${px}px "Courier New",monospace`;
 // Measure how much of a tile each glyph actually fills, then keep evenly spaced steps.
 function buildRamp(steps=12){
@@ -81,14 +89,49 @@ function startAnimation(){if(!cells.length)return;cancelAnimationFrame(raf);cons
 function beginFlip(c,next,now){c.flipFrom=c.current;c.flipTo=next;c.flipStart=now;c.flipEnd=now+Math.min(105,Math.max(58,c.interval*.9));c.current=next}
 function tick(now){let stopped=0;for(const c of cells){if(!c.stopped){if(now>=c.stopAt){c.current=c.target;c.flipFrom=c.target;c.flipTo=c.target;c.flipStart=null;c.flipEnd=0;c.stopped=true}else if(now>=c.nextAt){beginFlip(c,randChar(),now);c.interval=26+Math.random()*72;c.nextAt=now+c.interval}}if(c.stopped)stopped++}
  paintAll(now);const pct=cells.length?stopped/cells.length:1;progressFill.style.width=`${Math.floor(pct*100)}%`;if(stopped===cells.length){running=false;statusEl.textContent='IMAGE COMPLETE · HOLDING';return}statusEl.textContent=`ASSEMBLING · ${Math.floor(pct*100)}%`;raf=requestAnimationFrame(tick)}
-$('file').addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+// Photo from a file (upload, or the phone camera app via the fallback input).
+function loadFile(file){if(!file)return;
  const url=URL.createObjectURL(file),img=new Image();
  img.onload=()=>{makeTargets(img);URL.revokeObjectURL(url)};
  img.onerror=()=>{statusEl.textContent='That image could not be loaded.';URL.revokeObjectURL(url)};
- img.src=url});
+ img.src=url}
+for(const id of['file','shot'])$(id).addEventListener('change',e=>{const file=e.target.files[0];e.target.value='';loadFile(file)});
+// Photo from the live camera.
+function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;video.hidden=true;camRow.hidden=true;mainRow.hidden=false;canvas.hidden=false;snapBtn.disabled=true}
+function cancelCamera(){if(!stream)return;stopCamera();statusEl.textContent=prevStatus;camBtn.focus()}
+async function startCamera(){
+ if(stream||camBtn.disabled)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('shot').click();return}
+ prevStatus=statusEl.textContent;camBtn.disabled=true;statusEl.textContent='Starting camera…';
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});
+  video.srcObject=stream;video.hidden=false;canvas.hidden=true;mainRow.hidden=true;camRow.hidden=false;
+  statusEl.textContent='Frame your head and shoulders, then capture.';
+  await video.play().catch(()=>{});
+ }catch(err){
+  stopCamera();
+  const n=err&&err.name;
+  statusEl.textContent=n==='NotAllowedError'||n==='SecurityError'?'Camera access is blocked. Allow it in your browser, or upload a photo.':n==='NotFoundError'||n==='OverconstrainedError'?'No camera found. Try uploading a photo.':'The camera could not start. Try uploading a photo.';
+ }finally{camBtn.disabled=false}
+}
+// Centre-crop the current frame to 3:4 (what the preview shows), mirrored to match it, then flap it.
+function capture(){
+ const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;
+ const r=3/4;let cw,ch;if(vw/vh>r){ch=vh;cw=vh*r}else{cw=vw;ch=vw/r}
+ const c=document.createElement('canvas');c.width=Math.round(cw);c.height=Math.round(ch);
+ const x=c.getContext('2d');x.translate(c.width,0);x.scale(-1,1);x.drawImage(video,(vw-cw)/2,(vh-ch)/2,cw,ch,0,0,c.width,c.height);
+ stopCamera();makeTargets(c);
+}
+video.addEventListener('loadedmetadata',()=>{snapBtn.disabled=false;snapBtn.focus()});
+camBtn.addEventListener('click',startCamera);
+snapBtn.addEventListener('click',capture);
+$('camCancel').addEventListener('click',cancelCamera);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelCamera()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCamera()});
+addEventListener('pagehide',stopCamera);
 replayBtn.addEventListener('click',startAnimation);
 // idle screen
-cols=rows=40;resizeCanvas();ctx.fillStyle='#16161a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#a6a6b3';ctx.font='400 90px "JetBrains Mono",monospace';ctx.textAlign='center';document.fonts.load('90px "JetBrains Mono"').finally(()=>{if(!cells.length)ctx.fillText('upload a photo',canvas.width/2,canvas.height/2)});
+cols=rows=40;resizeCanvas();ctx.fillStyle='#16161a';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#a6a6b3';ctx.font='400 90px "JetBrains Mono",monospace';ctx.textAlign='center';document.fonts.load('90px "JetBrains Mono"').finally(()=>{if(!cells.length)ctx.fillText('upload or take a photo',canvas.width/2,canvas.height/2)});
 })();
 </script>
 </body>
