@@ -203,3 +203,88 @@
     });
   }
 })();
+
+// Flap titles: small split-flap boards in place of the big section headings.
+// Same look as the Flap Pix piece on the about page. The real text stays in the
+// heading for screen readers, search and no-JS visitors.
+(function () {
+  var titles = document.querySelectorAll(".flap");
+  if (!titles.length || !Element.prototype.animate) return;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NOISE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=?<>/";
+
+  function flip(glyph, ch) {
+    glyph.animate(
+      [{ transform: "scaleY(1)" }, { transform: "scaleY(.06)" }, { transform: "scaleY(1)" }],
+      { duration: 110, easing: "ease-in-out" }
+    );
+    setTimeout(function () { glyph.textContent = ch; }, 55);
+  }
+
+  function run(row) {
+    if (row.busy) return;
+    row.busy = true;
+    var tiles = row.querySelectorAll(".flap-tile");
+    var longest = 0;
+    tiles.forEach(function (tile, i) {
+      var glyph = tile.firstChild, last = tile.getAttribute("data-ch");
+      var spins = 3 + Math.floor(Math.random() * 4), k = 0;
+      var begin = i * 70 + Math.random() * 120;
+      longest = Math.max(longest, begin + spins * 130 + 160);
+      var step = function () {
+        k++;
+        var done = k > spins;
+        flip(glyph, done ? last : NOISE.charAt(Math.floor(Math.random() * NOISE.length)));
+        if (!done) setTimeout(step, 90 + Math.random() * 40);
+      };
+      setTimeout(step, begin);
+    });
+    setTimeout(function () { row.busy = false; }, longest + 100);
+  }
+
+  titles.forEach(function (h) {
+    var chars = [];
+    h.childNodes.forEach(function (node) {
+      var alt = node.nodeType === 1 && node.classList.contains("it");
+      node.textContent.toUpperCase().split("").forEach(function (c) { chars.push({ c: c, alt: alt }); });
+    });
+    var label = h.textContent.replace(/\s+/g, " ").trim();
+
+    var row = document.createElement("span");
+    row.className = "flap-row";
+    row.setAttribute("aria-hidden", "true");
+    var word = null;
+    chars.forEach(function (o) {
+      if (/\s/.test(o.c)) { word = null; return; }
+      if (!word) { word = document.createElement("span"); word.className = "flap-word"; row.appendChild(word); }
+      var tile = document.createElement("span");
+      tile.className = "flap-tile" + (o.alt ? " alt" : "");
+      tile.setAttribute("data-ch", o.c);
+      var glyph = document.createElement("span");
+      glyph.className = "flap-glyph";
+      glyph.textContent = still ? o.c : "";
+      tile.appendChild(glyph);
+      word.appendChild(tile);
+    });
+
+    var sr = document.createElement("span");
+    sr.className = "flap-sr";
+    sr.textContent = label;
+    h.textContent = "";
+    h.appendChild(sr);
+    h.appendChild(row);
+    if (still) return;
+
+    // wait for the title to scroll into view, then flip in; hovering replays it
+    var go = function () { run(row); };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { io.disconnect(); go(); }
+      }, { threshold: 0.6 });
+      io.observe(row);
+    } else {
+      go();
+    }
+    row.addEventListener("pointerenter", go);
+  });
+})();

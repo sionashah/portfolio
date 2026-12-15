@@ -377,3 +377,25 @@ body.show-todo .todo {
 .pg-lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: #fff; border-radius: 6px; }
 .pg-close { position: absolute; top: 12px; right: 18px; font-size: 2.2rem; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; }
 .pg-text:only-child { max-width: 62ch; flex-basis: 100%; }
+
+/* ---------- flap titles: small split-flap boards (same look as Flap Pix on the about page) ---------- */
+.section h2.flap, .section h3.flap {
+  margin: 0 0 10px; font-family: var(--mono); font-weight: 400; letter-spacing: 0; line-height: 1;
+  font-size: clamp(1.15rem, 2.7vw, 1.65rem); text-transform: uppercase;
+}
+.flap-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.flap-row { display: flex; flex-wrap: wrap; gap: .4em .7em; }
+.flap-word { display: inline-flex; gap: 3px; }
+.flap-tile {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: .92em; height: 1.4em; border-radius: 3px; overflow: hidden;
+  background: linear-gradient(#1b1b21 50%, #121216 50%);
+  border: 1px solid rgba(255, 255, 255, .13);
+  color: var(--text-light); font-family: var(--mono);
+}
+.flap-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; }
+.flap-glyph { display: block; line-height: 1; }
+.flap-tile.alt .flap-glyph { font-family: var(--serif-it); font-style: italic; color: var(--orange); font-size: 1.08em; }
+.flap-row:hover .flap-tile { border-color: rgba(255, 255, 255, .22); }
+
+.section h3.flap { margin: 0 0 14px; font-size: clamp(1rem, 2.2vw, 1.3rem); color: var(--text-light); }
