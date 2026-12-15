@@ -189,7 +189,7 @@ a:hover { color: #fff; }
 .ab-hero, .ab-code { max-width: 1600px; margin: 0 auto; }
 .ab-hero {
   display: grid; grid-template-columns: minmax(0, 1fr) 39%; gap: 12px; align-items: start;
-  padding: clamp(32px, 6.4vw, 96px) 5.15vw 0;
+  padding: clamp(32px, 6.4vw, 96px) 5.15vw clamp(28px, 4vw, 64px);
 }
 .ab-intro h1 { margin: 6px 0 clamp(28px, 5vw, 60px); font-size: clamp(2rem, 3.35vw, 3.1rem); font-weight: 700; line-height: 1.15; }
 .ab-intro p { margin: 0; font-size: clamp(1.4rem, 3.33vw, 3rem); line-height: 1.18; }
