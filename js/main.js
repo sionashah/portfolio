@@ -52,6 +52,24 @@
     if (cards.length) show(cards[0]);
   });
 
+  // Image lightbox for playground and more-work images
+  var box = document.getElementById("pg-lightbox");
+  if (box) {
+    var big = box.querySelector("img"), last = null;
+    var close = function () { box.hidden = true; big.removeAttribute("src"); if (last) last.focus(); };
+    document.addEventListener("click", function (e) {
+      var z = e.target.closest && e.target.closest(".pg-zoom");
+      if (z) {
+        last = z;
+        big.src = z.getAttribute("data-full");
+        big.alt = z.querySelector("img").alt;
+        box.hidden = false;
+        box.querySelector(".pg-close").focus();
+      } else if (!box.hidden) { close(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+  }
+
   // 3) Open any page with ?todo to see the yellow "fill this in" notes
   if (/[?&]todo\b/.test(window.location.search)) {
     document.body.classList.add("show-todo");
